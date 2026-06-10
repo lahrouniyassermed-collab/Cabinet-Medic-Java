@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.secretaire.PatientsController"
+      spacing="16" styleClass="content-area">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Gestion des Patients" styleClass="page-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Rechercher un patient..." prefWidth="250" styleClass="text-field"/>
+        <Button text="Ajouter Patient" onAction="#handleAjouter" styleClass="btn-primary"/>
+        <Button text="Voir Dossier" onAction="#handleVoirDossier" styleClass="btn-primary"/>
+        <Button text="Modifier" onAction="#handleModifier" styleClass="btn-warning"/>
+        <Button text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger"/>
+    </HBox>
+
+    <TableView fx:id="tablePatients" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="180"/>
+            <TableColumn fx:id="colDateNaissance" text="Date Naissance" prefWidth="130"/>
+            <TableColumn fx:id="colSexe" text="Sexe" prefWidth="90"/>
+            <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="120"/>
+            <TableColumn fx:id="colAssurance" text="Assurance" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <TitledPane text="Antécédents Médicaux" expanded="true">
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="10">
+                <Button text="Ajouter Antécédent" onAction="#handleAjouterAntecedent" styleClass="btn-primary"/>
+                <Button text="Supprimer Antécédent" onAction="#handleSupprimerAntecedent" styleClass="btn-danger"/>
+            </HBox>
+            <TableView fx:id="tableAntecedents" prefHeight="160">
+                <columns>
+                    <TableColumn fx:id="colAntecId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colAntecCategorie" text="Catégorie" prefWidth="180"/>
+                    <TableColumn fx:id="colAntecNiveau" text="Niveau Risque" prefWidth="130"/>
+                    <TableColumn fx:id="colAntecDescription" text="Description" prefWidth="300"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </TitledPane>
+</VBox>

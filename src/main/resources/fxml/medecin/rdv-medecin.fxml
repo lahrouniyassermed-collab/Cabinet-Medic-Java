@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.RDVMedecinController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Mes Rendez-vous" styleClass="page-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filtrer par date:"/>
+        <DatePicker fx:id="datePicker"/>
+        <Button text="Tous" onAction="#handleTous" styleClass="btn-warning"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnTerminer" text="Marquer Terminé" onAction="#handleTerminer" styleClass="btn-success" disable="true"/>
+    </HBox>
+    <TableView fx:id="tableRDV" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colPatient" text="Patient" prefWidth="180"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+            <TableColumn fx:id="colHeure" text="Heure" prefWidth="80"/>
+            <TableColumn fx:id="colMotif" text="Motif" prefWidth="200"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

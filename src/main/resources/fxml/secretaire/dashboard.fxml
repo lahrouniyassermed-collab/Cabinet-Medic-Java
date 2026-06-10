@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.secretaire.DashboardSecretaireController"
+      spacing="20" styleClass="content-area">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Tableau de bord" styleClass="page-title"/>
+
+    <HBox spacing="16">
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="totalPatientsLabel" text="0" styleClass="stat-number"/>
+            <Label text="Total Patients" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="rdvAujourdhuiLabel" text="0" styleClass="stat-number"/>
+            <Label text="RDV Aujourd'hui" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="facturesEnAttenteLabel" text="0" styleClass="stat-number"/>
+            <Label text="Factures En attente" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="8" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+            <Label fx:id="notifNonLuesLabel" text="0" styleClass="stat-number"/>
+            <Label text="Notifications Non lues" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <Label text="RDV d'aujourd'hui" styleClass="page-title" style="-fx-font-size: 16px;"/>
+
+    <TableView fx:id="tableRdvAujourdhui" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRdvPatient" text="Patient" prefWidth="180"/>
+            <TableColumn fx:id="colRdvHeure" text="Heure" prefWidth="100"/>
+            <TableColumn fx:id="colRdvMotif" text="Motif" prefWidth="200"/>
+            <TableColumn fx:id="colRdvStatut" text="Statut" prefWidth="120"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

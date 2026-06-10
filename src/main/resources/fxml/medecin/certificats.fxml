@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.CertificatsController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Certificats Médicaux" styleClass="page-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnSupprimer" text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger" disable="true"/>
+    </HBox>
+    <TableView fx:id="tableCertificats" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colPatient" text="Patient" prefWidth="180"/>
+            <TableColumn fx:id="colDebut" text="Date début" prefWidth="110"/>
+            <TableColumn fx:id="colFin" text="Date fin" prefWidth="110"/>
+            <TableColumn fx:id="colDuree" text="Durée (j)" prefWidth="90"/>
+            <TableColumn fx:id="colNote" text="Note" prefWidth="250"/>
+        </columns>
+    </TableView>
+</VBox>

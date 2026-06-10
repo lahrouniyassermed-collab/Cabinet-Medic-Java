@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.cabinet.presentation.controllers.LoginController"
+           styleClass="login-root">
+    <VBox alignment="CENTER" spacing="0">
+        <!-- Header Banner -->
+        <VBox alignment="CENTER" spacing="8" styleClass="login-header">
+            <Label text="Cabinet Dentaire" styleClass="login-brand"/>
+            <Label text="Système de Gestion" styleClass="login-subtitle-brand"/>
+        </VBox>
+
+        <!-- Login Card -->
+        <VBox alignment="CENTER" spacing="20" styleClass="login-card">
+            <Label text="Connexion" styleClass="login-title"/>
+            <Label text="Bienvenue, veuillez vous identifier" styleClass="login-subtitle"/>
+
+            <VBox spacing="6" maxWidth="320">
+                <Label text="Login" styleClass="form-label"/>
+                <TextField fx:id="loginField" promptText="Votre login" styleClass="login-input" maxWidth="320"/>
+            </VBox>
+
+            <VBox spacing="6" maxWidth="320">
+                <Label text="Mot de passe" styleClass="form-label"/>
+                <PasswordField fx:id="passwordField" promptText="Votre mot de passe" styleClass="login-input" maxWidth="320"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" maxWidth="320"/>
+
+            <Button fx:id="loginButton" text="Se connecter" onAction="#handleLogin"
+                    styleClass="btn-primary" maxWidth="320" prefHeight="42"/>
+
+            <VBox alignment="CENTER" spacing="4" styleClass="login-hints">
+                <Label text="Comptes de démonstration:" styleClass="hint-title"/>
+                <Label text="admin / admin123   •   medecin / medecin123   •   secretaire / secretaire123" styleClass="hint-text"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>

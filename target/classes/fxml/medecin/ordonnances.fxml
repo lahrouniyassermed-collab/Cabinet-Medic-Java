@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.OrdonnancesController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Ordonnances" styleClass="page-title"/>
+    <SplitPane dividerPositions="0.4" VBox.vgrow="ALWAYS">
+        <VBox spacing="8">
+            <Label text="Liste des ordonnances" styleClass="section-title"/>
+            <TableView fx:id="tableOrdonnances" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colPatient" text="Patient" prefWidth="180"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Supprimer" fx:id="btnSupprimer" onAction="#handleSupprimer" styleClass="btn-danger" disable="true"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="8" styleClass="card">
+            <Label text="Prescriptions" styleClass="section-title"/>
+            <TableView fx:id="tablePrescriptions" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colMed" text="Médicament" prefWidth="160"/>
+                    <TableColumn fx:id="colQte" text="Qté" prefWidth="50"/>
+                    <TableColumn fx:id="colFreq" text="Fréquence" prefWidth="120"/>
+                    <TableColumn fx:id="colDuree" text="Durée (j)" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </SplitPane>
+</VBox>

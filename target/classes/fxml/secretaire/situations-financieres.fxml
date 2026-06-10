@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.secretaire.SituationsFinancieresController"
+      spacing="16" styleClass="content-area">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Situations Financières" styleClass="page-title"/>
+
+    <TableView fx:id="tableSF" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colSFPatient" text="Patient" prefWidth="200"/>
+            <TableColumn fx:id="colSFTotalActes" text="Total Actes (DH)" prefWidth="150"/>
+            <TableColumn fx:id="colSFTotalPaye" text="Total Payé (DH)" prefWidth="150"/>
+            <TableColumn fx:id="colSFCredit" text="Crédit (DH)" prefWidth="130"/>
+            <TableColumn fx:id="colSFStatut" text="Statut" prefWidth="120"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

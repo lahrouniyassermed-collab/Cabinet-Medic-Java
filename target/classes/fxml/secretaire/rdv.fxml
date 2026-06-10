@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.secretaire.RDVController"
+      spacing="16" styleClass="content-area">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Gestion des Rendez-vous" styleClass="page-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <DatePicker fx:id="datePicker" promptText="Filtrer par date"/>
+        <Button text="Tous les RDV" onAction="#handleTousRDV" styleClass="btn-primary"/>
+        <Button text="Planifier RDV" onAction="#handlePlanifier" styleClass="btn-success"/>
+        <Button text="Confirmer" onAction="#handleConfirmer" styleClass="btn-primary"/>
+        <Button text="Annuler RDV" onAction="#handleAnnuler" styleClass="btn-warning"/>
+        <Button text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger"/>
+    </HBox>
+
+    <TableView fx:id="tableRDV" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRdvId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colRdvPatient" text="Patient" prefWidth="160"/>
+            <TableColumn fx:id="colRdvMedecin" text="Médecin" prefWidth="160"/>
+            <TableColumn fx:id="colRdvDate" text="Date" prefWidth="110"/>
+            <TableColumn fx:id="colRdvHeure" text="Heure" prefWidth="80"/>
+            <TableColumn fx:id="colRdvMotif" text="Motif" prefWidth="180"/>
+            <TableColumn fx:id="colRdvStatut" text="Statut" prefWidth="110"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.secretaire.FacturesController"
+      spacing="16" styleClass="content-area">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Gestion des Factures" styleClass="page-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Rechercher une facture..." prefWidth="250" styleClass="text-field"/>
+        <Button text="Nouvelle Facture" onAction="#handleNouvelle" styleClass="btn-success"/>
+        <Button text="Enregistrer Paiement" onAction="#handleEnregistrerPaiement" styleClass="btn-primary"/>
+        <Button text="Annuler Facture" onAction="#handleAnnuler" styleClass="btn-warning"/>
+        <Button text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger"/>
+    </HBox>
+
+    <TableView fx:id="tableFactures" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFactId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colFactPatient" text="Patient" prefWidth="180"/>
+            <TableColumn fx:id="colFactTotal" text="Total (DH)" prefWidth="110"/>
+            <TableColumn fx:id="colFactPaye" text="Payé (DH)" prefWidth="110"/>
+            <TableColumn fx:id="colFactReste" text="Reste (DH)" prefWidth="110"/>
+            <TableColumn fx:id="colFactStatut" text="Statut" prefWidth="130"/>
+            <TableColumn fx:id="colFactDate" text="Date" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

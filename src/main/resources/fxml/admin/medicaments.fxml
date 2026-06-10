@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.admin.MedicamentsController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Catalogue des Médicaments" styleClass="page-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Rechercher par nom ou laboratoire..." prefWidth="280" styleClass="search-field"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Ajouter" onAction="#handleAjouter" styleClass="btn-primary"/>
+        <Button fx:id="btnModifier" text="Modifier" onAction="#handleModifier" styleClass="btn-warning" disable="true"/>
+        <Button fx:id="btnSupprimer" text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger" disable="true"/>
+    </HBox>
+    <TableView fx:id="tableMedicaments" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="180"/>
+            <TableColumn fx:id="colLabo" text="Laboratoire" prefWidth="130"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+            <TableColumn fx:id="colForme" text="Forme" prefWidth="100"/>
+            <TableColumn fx:id="colPrix" text="Prix (DH)" prefWidth="90"/>
+            <TableColumn fx:id="colRemb" text="Remboursable" prefWidth="110"/>
+            <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+        </columns>
+    </TableView>
+</VBox>

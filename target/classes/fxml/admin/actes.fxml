@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.admin.ActesController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Catalogue des Actes" styleClass="page-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="250" styleClass="search-field"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Ajouter" onAction="#handleAjouter" styleClass="btn-primary"/>
+        <Button fx:id="btnModifier" text="Modifier" onAction="#handleModifier" styleClass="btn-warning" disable="true"/>
+        <Button fx:id="btnSupprimer" text="Supprimer" onAction="#handleSupprimer" styleClass="btn-danger" disable="true"/>
+    </HBox>
+    <TableView fx:id="tableActes" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colLibelle" text="Libellé" prefWidth="250"/>
+            <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="150"/>
+            <TableColumn fx:id="colPrix" text="Prix de base (DH)" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

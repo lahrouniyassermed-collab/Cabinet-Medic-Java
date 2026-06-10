@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.admin.DashboardAdminController"
+      styleClass="page-container" spacing="24">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Tableau de bord — Administration" styleClass="page-title"/>
+    <HBox spacing="16">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="totalUsersLabel" text="0" styleClass="stat-number"/>
+            <Label text="Total Utilisateurs" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="totalMedecinsLabel" text="0" styleClass="stat-number"/>
+            <Label text="Médecins" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="totalSecretairesLabel" text="0" styleClass="stat-number"/>
+            <Label text="Secrétaires" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="totalActesLabel" text="0" styleClass="stat-number"/>
+            <Label text="Actes catalogue" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+    <VBox styleClass="card" spacing="8">
+        <Label text="Informations du système" styleClass="section-title"/>
+        <Label fx:id="sysInfoLabel" styleClass="body-text" wrapText="true"/>
+    </VBox>
+</VBox>

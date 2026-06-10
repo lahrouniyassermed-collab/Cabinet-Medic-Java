@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.DossiersController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Dossiers Médicaux" styleClass="page-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Rechercher un patient..." prefWidth="280" styleClass="search-field"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Voir Dossier" fx:id="btnVoirDossier" onAction="#handleVoirDossier" styleClass="btn-primary" disable="true"/>
+        <Button text="Démarrer Consultation" fx:id="btnDemarrer" onAction="#handleDemarrerConsultation" styleClass="btn-success" disable="true"/>
+    </HBox>
+    <SplitPane dividerPositions="0.4" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableDossiers">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colPatient" text="Patient" prefWidth="200"/>
+                <TableColumn fx:id="colDate" text="Date création" prefWidth="120"/>
+            </columns>
+        </TableView>
+        <VBox spacing="12" styleClass="card">
+            <Label text="Consultations du dossier sélectionné" styleClass="section-title"/>
+            <TableView fx:id="tableConsultations" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colConsDate" text="Date" prefWidth="100"/>
+                    <TableColumn fx:id="colConsMedecin" text="Médecin" prefWidth="150"/>
+                    <TableColumn fx:id="colConsStatut" text="Statut" prefWidth="100"/>
+                    <TableColumn fx:id="colConsObs" text="Observation" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </SplitPane>
+</VBox>

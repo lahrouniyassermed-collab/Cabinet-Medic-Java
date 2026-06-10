@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.ConsultationsController"
+      styleClass="page-container" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Gestion des Consultations" styleClass="page-title"/>
+    <SplitPane dividerPositions="0.45" VBox.vgrow="ALWAYS">
+        <VBox spacing="10">
+            <Label text="Mes consultations" styleClass="section-title"/>
+            <TableView fx:id="tableConsultations" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+                    <TableColumn fx:id="colPatient" text="Patient" prefWidth="180"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Terminer" fx:id="btnTerminer" onAction="#handleTerminer" styleClass="btn-success" disable="true"/>
+                <Button text="Créer Ordonnance" fx:id="btnOrdonnance" onAction="#handleCreerOrdonnance" styleClass="btn-primary" disable="true"/>
+                <Button text="Créer Certificat" fx:id="btnCertificat" onAction="#handleCreerCertificat" styleClass="btn-warning" disable="true"/>
+                <Button text="Supprimer" fx:id="btnSupprimer" onAction="#handleSupprimer" styleClass="btn-danger" disable="true"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="10" styleClass="card">
+            <Label text="Actes de la consultation" styleClass="section-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="+ Ajouter Acte" fx:id="btnAjouterActe" onAction="#handleAjouterActe" styleClass="btn-primary" disable="true"/>
+                <Button text="Supprimer Acte" fx:id="btnSupprimerActe" onAction="#handleSupprimerActe" styleClass="btn-danger" disable="true"/>
+            </HBox>
+            <TableView fx:id="tableInterventions" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colActe" text="Acte" prefWidth="200"/>
+                    <TableColumn fx:id="colDent" text="N° Dent" prefWidth="80"/>
+                    <TableColumn fx:id="colPrix" text="Prix (DH)" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <Label text="Observation médicale:" styleClass="form-label"/>
+            <TextArea fx:id="observationField" prefHeight="100" wrapText="true"/>
+            <Button text="Enregistrer observation" onAction="#handleSauvegarderObservation" styleClass="btn-primary"/>
+        </VBox>
+    </SplitPane>
+</VBox>

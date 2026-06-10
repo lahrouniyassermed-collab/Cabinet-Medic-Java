@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cabinet.presentation.controllers.admin.AdminMainController"
+            styleClass="main-layout">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220">
+            <VBox styleClass="sidebar-brand" spacing="4">
+                <Label text="Cabinet Dentaire" styleClass="sidebar-brand-title"/>
+                <Label fx:id="userNameLabel" styleClass="sidebar-brand-sub"/>
+            </VBox>
+            <Separator styleClass="sidebar-sep"/>
+            <VBox fx:id="menuBox" spacing="4" styleClass="sidebar-menu">
+                <Button text="Tableau de bord" onAction="#showDashboard" styleClass="sidebar-menu-item" maxWidth="Infinity"/>
+                <Button text="Utilisateurs" onAction="#showUtilisateurs" styleClass="sidebar-menu-item" maxWidth="Infinity"/>
+                <Button text="Rôles" onAction="#showRoles" styleClass="sidebar-menu-item" maxWidth="Infinity"/>
+                <Button text="Catalogue Actes" onAction="#showActes" styleClass="sidebar-menu-item" maxWidth="Infinity"/>
+                <Button text="Médicaments" onAction="#showMedicaments" styleClass="sidebar-menu-item" maxWidth="Infinity"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator styleClass="sidebar-sep"/>
+            <VBox styleClass="sidebar-footer">
+                <Button text="Déconnexion" onAction="#handleDeconnexion" styleClass="btn-deconnexion" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>

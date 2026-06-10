@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cabinet.presentation.controllers.medecin.DashboardMedecinController"
+      styleClass="page-container" spacing="24">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+    <Label text="Tableau de bord — Médecin" styleClass="page-title"/>
+    <HBox spacing="16">
+        <VBox styleClass="stat-card stat-blue" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="rdvAujourdhuiLabel" text="0" styleClass="stat-number"/>
+            <Label text="RDV Aujourd'hui" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card stat-green" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="consultationsLabel" text="0" styleClass="stat-number"/>
+            <Label text="Consultations du jour" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card stat-orange" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label fx:id="totalPatientsLabel" text="0" styleClass="stat-number"/>
+            <Label text="Patients suivis" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Mes RDV du jour" styleClass="section-title"/>
+        <TableView fx:id="tableRdvAujRDV" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPatient" text="Patient" prefWidth="200"/>
+                <TableColumn fx:id="colHeure" text="Heure" prefWidth="80"/>
+                <TableColumn fx:id="colMotif" text="Motif" prefWidth="250"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
